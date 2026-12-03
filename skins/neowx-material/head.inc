@@ -43,6 +43,7 @@
 
 ## Bootstrap core CSS
 <link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/custom.css">
 
 ## MDB + skin style
 <link rel="stylesheet" href="css/style.min.css">
