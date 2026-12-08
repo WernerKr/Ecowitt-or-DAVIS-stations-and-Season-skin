@@ -1,7 +1,7 @@
 ## about module for weewx skins
 ## Copyright Tom Keffer, Matthew Wall
 ## See LICENSE.txt for your rights
-## Werner Krenn 2026/04/14
+## Werner Krenn 2026/11/24
 
 #errorCatcher Echo
 #encoding UTF-8
@@ -99,6 +99,17 @@
    #end try
 
    #try
+     #if $current.test.has_data
+     <tr> 
+      <td class="label">$gettext("zusätzl. Service")</td>
+      <td class="data">gw1000x</td>
+     </tr>
+     #end if
+   #except
+     #pass
+   #end try
+
+   #try
     #if $current.ws_interval.has_data
     <tr>
       #set $xx = "" 
@@ -127,6 +138,39 @@
     <tr> 
       <td class="label">$gettext("Station newVersion")</td>
       <td class="data">$current.newVersion</td>
+    </tr>
+    #end if
+    #if $current.rstreason.has_data
+     #set $r =  $getattr($current, "rstreason").raw
+     #if $r == 0
+      #set $txt = $gettext("Unknown")
+     #elif $r == 1
+      #set $txt = $gettext("PowerOn Reset")
+     #elif $r == 2
+      #set $txt = $gettext("Software Reset")
+     #elif $r == 3
+      #set $txt = $gettext("Reboot")
+     #elif $r == 4
+      #set $txt = $gettext("Watchdog")
+     #elif $r == 5
+      #set $txt = $gettext("Deepsleep Reset")
+     #else
+      #set $txt = $r  
+    #end if 
+    <tr> 
+      <td class="label">$gettext("Station RST Reason")</td>
+      <td class="data">$txt</td>
+    </tr>
+    #end if
+    #if $current.sd_status.has_data
+      #set $test = $current.sd_status.raw
+    <tr> 
+      <td class="label">$gettext("SDCard Status")</td>
+      #if $test == "normal"
+      <td class="data"><font color='#00E502'>$gettext($test)</font></td>     
+       #else
+      <td class="data"><font color='#FD0101'>$gettext($test)</font></td>     
+      #end if
     </tr>
     #end if
     #if $current.runtime.has_data
