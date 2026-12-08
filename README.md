@@ -34,6 +34,12 @@ Revision History
           soil_ec_adN -> soilECad1..16, 
           soil_ec_battN -> soilbatt1..16
 
+    30 Mar 2026            v0.1.9
+        - add ws_interval
+
+    11 Sep 2026            v0.2.0
+        - add total_piezo
+
 
 ```
 ![Ecowitt_ecowitt](https://github.com/user-attachments/assets/bbc8312e-f51c-4e47-aebf-d29fb8353d73)
